@@ -1,0 +1,12 @@
+.card{border:1px solid var(--card-border);background:var(--card-background);padding:var(--space-card);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.name{margin:0;font-size:1.15rem;font-weight:700}
+.category{margin:12px 0 6px;color:var(--muted-text);font-size:.9rem}
+.description{min-height:42px;margin:8px 0 14px;line-height:1.5}
+.details{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px}
+.details p{margin:0}
+.status{display:inline-block;flex-shrink:0;border-radius:999px;padding:4px 10px;font-size:.75rem;font-weight:700}
+.active{color:#166534;background:#dcfce7}
+.inactive{color:#374151;background:#e5e7eb}
+.link{display:inline-block;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:#1d4ed8}

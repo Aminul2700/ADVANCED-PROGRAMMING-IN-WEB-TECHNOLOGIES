@@ -1,16 +1,3 @@
-type ProductDetailsPageProps = {
-  params: Promise<{ id: string }>;
-};
-
-export default async function ProductDetailsPage({
-  params,
-}: ProductDetailsPageProps) {
-  const { id } = await params;
-
-  return (
-    <main className="mx-auto max-w-4xl p-8">
-      <h1 className="text-2xl font-bold">Product Details</h1>
-      <p className="mt-3">Product ID: {id}</p>
-    </main>
-  );
-}
+import Link from "next/link"; import {notFound} from "next/navigation"; import {products} from "@/data/products";
+type Props={params:Promise<{id:string}>};
+export default async function ProductDetailsPage({params}:Props){const {id}=await params;const product=products.find(item=>item.id===Number(id));if(!product)notFound();return <main className="mx-auto max-w-4xl p-8"><h1 className="text-2xl font-bold">{product.name}</h1><p className="mt-3">Category: {product.category}</p><p className="mt-2">Description: {product.description??"No description"}</p><p className="mt-2">Price: ${product.price.toFixed(2)}</p><p className="mt-2">Stock: {product.stock}</p><p className="mt-2">Status: {product.isActive?"Active":"Inactive"}</p><p className="mt-2">Created: {product.createdAt}</p><p className="mt-2">Updated: {product.updatedAt}</p><Link className="mt-5 inline-block text-blue-600 underline" href="/products">Back to products</Link></main>;}
